@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineVerse — Premium Movie & TV Show Discovery Platform powered by TMDB." />
+  <meta name="theme-color" content="#09090c" />
+  <title>CineVerse — Discover Movies &amp; TV Shows</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Responsive Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <div class="navbar__left">
+        <a href="#home" class="brand-logo" aria-label="CineVerse Home">
+          <span class="brand-logo__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="4" width="19" height="16" rx="3.5" stroke="#f5f5f7" stroke-width="2" />
+              <path d="M10 9L16 12L10 15V9Z" fill="#e63946" />
+              <circle cx="6" cy="7.5" r="1" fill="#e5a93c" />
+              <circle cx="6" cy="16.5" r="1" fill="#f5f5f7" />
+            </svg>
+          </span>
+          <span class="brand-logo__text">Cine<span>Verse</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active" data-route="home">Home</a>
+          <a href="#movies" class="nav-link" data-route="movies">Movies</a>
+          <a href="#tv" class="nav-link" data-route="tv">TV Shows</a>
+          <a href="#trending" class="nav-link" data-route="trending">Trending</a>
+          <a href="#watchlist" class="nav-link" data-route="watchlist">
+            My Watchlist
+            <span class="nav-link__badge" id="nav-watchlist-badge" data-count="0">0</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="navbar__right">
+        <div class="search-wrapper" id="search-wrapper">
+          <form class="search-box" id="nav-search-form" role="search">
+            <span class="search-box__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7.5" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="nav-search-input"
+              class="search-box__input"
+              placeholder="Search movies, shows, cast..."
+              autocomplete="off"
+              aria-label="Search movies, TV shows, and cast"
+            />
+            <button type="button" class="search-box__clear" id="search-clear-btn" aria-label="Clear search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <span class="search-box__kbd" aria-hidden="true">/</span>
+          </form>
+
+          <div class="search-dropdown" id="search-dropdown" role="region" aria-label="Quick search results">
+            <div class="search-dropdown__header">
+              <span id="search-dropdown-status">Instant Results</span>
+              <span>Press Enter for all</span>
+            </div>
+            <div class="search-dropdown__list" id="search-dropdown-list"></div>
+            <div class="search-dropdown__footer">
+              <button type="button" class="search-dropdown__all" id="search-view-all-btn">View full search results</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="api-pill" id="open-settings-btn" title="Configure TMDB API Key">
+          <span class="api-pill__dot" aria-hidden="true"></span>
+          <span class="api-pill__label" id="api-status-label">Demo Mode</span>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="brand-logo__text">Cine<span>Verse</span></span>
+      <button type="button" class="btn-glass btn-icon" id="mobile-drawer-close" aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__links">
+      <a href="#home" class="mobile-drawer__link" data-route="home">Home</a>
+      <a href="#movies" class="mobile-drawer__link" data-route="movies">Movies</a>
+      <a href="#tv" class="mobile-drawer__link" data-route="tv">TV Shows</a>
+      <a href="#trending" class="mobile-drawer__link" data-route="trending">Trending</a>
+      <a href="#watchlist" class="mobile-drawer__link" data-route="watchlist">
+        <span>My Watchlist</span>
+        <span class="nav-link__badge" id="mobile-watchlist-badge" data-count="0">0</span>
+      </a>
+    </nav>
+
+    <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+      <button type="button" class="btn btn-glass" id="mobile-settings-btn" style="width: 100%;">
+        Configure TMDB API
+      </button>
+    </div>
+  </aside>
+
+  <!-- Primary View Outlet -->
+  <main class="main-app" id="app-root" tabindex="-1"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#home" class="brand-logo">
+            <span class="brand-logo__mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="4" width="19" height="16" rx="3.5" stroke="#f5f5f7" stroke-width="2" />
+                <path d="M10 9L16 12L10 15V9Z" fill="#e63946" />
+              </svg>
+            </span>
+            <span class="brand-logo__text">Cine<span>Verse</span></span>
+          </a>
+          <p class="footer__desc">
+            A modern cinematic discovery platform for exploring trending films, critically acclaimed series, cast biographies, trailers, and your personal watchlist.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Explore</h3>
+          <ul class="footer__list">
+            <li><a href="#home">Home Spotlight</a></li>
+            <li><a href="#movies">Popular Movies</a></li>
+            <li><a href="#tv">Top TV Series</a></li>
+            <li><a href="#trending">Weekly Trending</a></li>
+            <li><a href="#watchlist">My Watchlist &amp; Favorites</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Platform &amp; Data</h3>
+          <ul class="footer__list">
+            <li><button type="button" id="footer-tmdb-btn">Connect TMDB API Key</button></li>
+            <li><span>Static NGINX-ready Architecture</span></li>
+            <li><span>LocalStorage Watchlist Persistence</span></li>
+            <li><span>Powered by TMDB API &amp; Image CDN</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; 2026 CineVerse. Crafted for cinema lovers.</span>
+        <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Media Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-dialog" id="detail-modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="detail-modal" aria-label="Close details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="detail-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Trailer Video Modal -->
+  <div class="modal-backdrop" id="trailer-modal" role="dialog" aria-modal="true" aria-label="Trailer player">
+    <div class="modal-dialog modal-dialog--video">
+      <button type="button" class="modal-close" data-close-modal="trailer-modal" aria-label="Close trailer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="video-frame-wrap" id="trailer-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Person / Cast Modal -->
+  <div class="modal-backdrop" id="person-modal" role="dialog" aria-modal="true" aria-label="Cast member profile">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="person-modal" aria-label="Close profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="person-modal-content" style="padding: clamp(1.25rem, 3vw, 2.25rem);"></div>
+    </div>
+  </div>
+
+  <!-- TMDB API Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-dialog modal-dialog--compact">
+      <button type="button" class="modal-close" data-close-modal="settings-modal" aria-label="Close settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <h2 id="settings-modal-title" style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.4rem;">
+        TMDB API Connection
+      </h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+        CineVerse runs with a curated catalog out of the box. Connect your free TMDB API Key (v3) or Read Access Token (v4) to stream live global movies, series, trailers, and CDN imagery.
+      </p>
+
+      <form id="tmdb-settings-form">
+        <div class="form-group">
+          <label class="form-label" for="tmdb-key-input">TMDB API Key (v3) or Bearer Token (v4)</label>
+          <input
+            type="password"
+            id="tmdb-key-input"
+            class="form-input"
+            placeholder="Paste your TMDB API key or eyJ... token"
+            autocomplete="off"
+          />
+          <span class="form-hint">
+            Stored locally in your browser's <code>localStorage</code>. Get a free key at
+            <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" style="color: var(--accent-gold); text-decoration: underline;">themoviedb.org/settings/api</a>.
+          </span>
+        </div>
+
+        <div id="tmdb-settings-feedback" style="font-size: 0.85rem; margin-bottom: 1rem;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-glass btn-sm" id="tmdb-clear-btn">Use Demo Catalog</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="tmdb-save-btn">Test &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/artwork.js"></script>
+  <script defer src="./js/fallbackData.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/components.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
+
